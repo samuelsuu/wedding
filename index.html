@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexander & Isabella — Wedding Celebration</title>
+  <meta name="description" content="You are cordially invited to celebrate the wedding of Alexander & Isabella. October 16, 2027 at Chateau de Rose, Provence." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Particle Background Canvas for Petals & Sparkles -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- 3D INTERACTIVE INVITATION ENVELOPE OVERLAY -->
+  <div id="invitation-overlay" class="overlay-container">
+    <div class="overlay-content">
+      <div class="invitation-header-text">
+        <span class="sub-heading"><i class="fa-solid fa-heart"></i> Exclusive Invitation</span>
+        <h2>Alexander &amp; Isabella</h2>
+        <p>Click the wax seal or card below to open your invitation</p>
+      </div>
+
+      <!-- 3D Envelope Container -->
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope" id="envelope">
+          <!-- Envelope Back -->
+          <div class="envelope-back"></div>
+          
+          <!-- Inner Invitation Card -->
+          <div class="envelope-card" id="envelope-card">
+            <div class="card-inner">
+              <div class="card-monogram">A &amp; I</div>
+              <div class="card-divider"><i class="fa-solid fa-gem"></i></div>
+              <p class="card-subtitle">TOGETHER WITH THEIR FAMILIES</p>
+              <h3 class="card-names">Alexander <span class="amp">&amp;</span> Isabella</h3>
+              <p class="card-invite-text">Request the honor of your presence<br>at their wedding celebration</p>
+              <div class="card-date-badge">
+                <span>SATURDAY</span>
+                <span class="day">16</span>
+                <span>OCTOBER 2027</span>
+              </div>
+              <p class="card-location"><i class="fa-solid fa-location-dot"></i> Chateau de Rose • Provence, France</p>
+              <button class="open-site-btn" id="open-site-btn">
+                <span>Enter Wedding Portal</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Envelope Flaps -->
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+          <div class="envelope-top" id="envelope-top"></div>
+
+          <!-- Wax Seal Stamp -->
+          <div class="wax-seal-container" id="wax-seal">
+            <div class="wax-seal">
+              <div class="seal-inner">
+                <span class="seal-initials">A&amp;I</span>
+                <span class="seal-ring"></span>
+              </div>
+            </div>
+            <div class="seal-prompt"><i class="fa-solid fa-hand-pointer"></i> Click Seal to Open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING AUDIO CONTROLLER -->
+  <div class="audio-control-widget" id="audio-widget" title="Toggle Romantic Background Music">
+    <button id="audio-btn" class="audio-btn" aria-label="Toggle Music">
+      <i class="fa-solid fa-music music-icon"></i>
+      <span class="audio-waves">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+    <span class="audio-tooltip" id="audio-tooltip">Music On</span>
+  </div>
+
+  <!-- MAIN WEDDING WEBSITE PORTAL -->
+  <div id="main-website" class="main-website hidden-portal">
+
+    <!-- STICKY NAVBAR -->
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#hero" class="nav-logo">
+          <span class="logo-text">A <i class="fa-solid fa-heart logo-heart"></i> I</span>
+        </a>
+        <nav class="nav-menu" id="nav-menu">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#story" class="nav-link">Our Story</a>
+          <a href="#schedule" class="nav-link">Schedule</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#rsvp" class="nav-link">RSVP</a>
+          <a href="#guestbook" class="nav-link">Wishes</a>
+          <a href="#registry" class="nav-link">Registry</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge" data-reveal>
+          <span class="badge-line"></span>
+          <span class="badge-text"><i class="fa-solid fa-crown"></i> WE ARE GETTING MARRIED</span>
+          <span class="badge-line"></span>
+        </div>
+        
+        <h1 class="hero-title" data-reveal>Alexander <span class="hero-amp">&amp;</span> Isabella</h1>
+        <p class="hero-subtext" data-reveal>Two hearts, one lifelong journey. Join us in celebrating our eternal union.</p>
+        
+        <div class="hero-date-location" data-reveal>
+          <div class="info-pill"><i class="fa-regular fa-calendar-check"></i> Saturday, October 16, 2027</div>
+          <div class="info-pill"><i class="fa-solid fa-location-dot"></i> Chateau de Rose, Provence, France</div>
+        </div>
+
+        <!-- COUNTDOWN TIMER WIDGET -->
+        <div class="countdown-container" data-reveal>
+          <h3 class="countdown-heading">Counting Down to Forever</h3>
+          <div class="timer-grid" id="countdown-timer">
+            <div class="timer-box">
+              <span class="timer-value" id="days">00</span>
+              <span class="timer-label">Days</span>
+            </div>
+            <div class="timer-colon">:</div>
+            <div class="timer-box">
+              <span class="timer-value" id="hours">00</span>
+              <span class="timer-label">Hours</span>
+            </div>
+            <div class="timer-colon">:</div>
+            <div class="timer-box">
+              <span class="timer-value" id="minutes">00</span>
+              <span class="timer-label">Minutes</span>
+            </div>
+            <div class="timer-colon">:</div>
+            <div class="timer-box">
+              <span class="timer-value" id="seconds">00</span>
+              <span class="timer-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-cta-buttons" data-reveal>
+          <a href="#rsvp" class="btn btn-primary"><i class="fa-solid fa-envelope-open-text"></i> RSVP Now</a>
+          <button id="add-calendar-btn" class="btn btn-secondary"><i class="fa-regular fa-calendar-plus"></i> Save to Calendar</button>
+        </div>
+      </div>
+      <a href="#story" class="scroll-down-indicator" aria-label="Scroll Down">
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- OUR STORY SECTION -->
+    <section id="story" class="section story-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal>
+          <span class="section-subtitle">LOVE STORY</span>
+          <h2 class="section-title">How Our Story Unfolded</h2>
+          <div class="title-decorator"><span class="gold-diamond">◆</span></div>
+        </div>
+
+        <!-- COUPLE PROFILES -->
+        <div class="couple-profiles-grid">
+          <div class="profile-card" data-reveal="left">
+            <div class="profile-img-wrapper">
+              <img src="images/couple_portrait.png" alt="Isabella Vance - The Bride" class="profile-img" />
+              <div class="profile-tag">The Bride</div>
+            </div>
+            <div class="profile-info">
+              <h3>Isabella Vance</h3>
+              <p class="profile-bio">Architectural designer with a passion for classical oil painting, Italian coffee, and spontaneous weekend road trips.</p>
+              <blockquote class="profile-quote">"From the moment our eyes met, I knew my heart had found its true home."</blockquote>
+            </div>
+          </div>
+
+          <div class="story-center-heart" data-reveal>
+            <div class="heart-pulse-ring">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+          </div>
+
+          <div class="profile-card" data-reveal="right">
+            <div class="profile-img-wrapper">
+              <img src="images/dance.png" alt="Alexander Vance - The Groom" class="profile-img" />
+              <div class="profile-tag">The Groom</div>
+            </div>
+            <div class="profile-info">
+              <h3>Alexander Vance</h3>
+              <p class="profile-bio">Software architect, vinyl record collector, and culinary enthusiast who loves bringing people together around rich conversations.</p>
+              <blockquote class="profile-quote">"Every day with Isabella feels like living out my favorite dream."</blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- STORY TIMELINE -->
+        <div class="timeline-container">
+          <h3 class="timeline-title" data-reveal>Milestones of Our Journey</h3>
+
+          <div class="timeline">
+            <!-- Event 1 -->
+            <div class="timeline-item left" data-reveal>
+              <div class="timeline-dot"><i class="fa-solid fa-mug-hot"></i></div>
+              <div class="timeline-content glass-card">
+                <span class="timeline-date">June 14, 2022</span>
+                <h4>The First Meeting</h4>
+                <p>A rainy afternoon in a Parisian bistro led to a shared table, two hours of laughter, and the beginning of something extraordinary.</p>
+              </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="timeline-item right" data-reveal>
+              <div class="timeline-dot"><i class="fa-solid fa-plane"></i></div>
+              <div class="timeline-content glass-card">
+                <span class="timeline-date">August 20, 2024</span>
+                <h4>First Shared Adventure</h4>
+                <p>Hiking through the rolling hills of Tuscany, sharing handmade pasta, and realizing we were inseparable partners for life.</p>
+              </div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="timeline-item left" data-reveal>
+              <div class="timeline-dot"><i class="fa-solid fa-ring"></i></div>
+              <div class="timeline-content glass-card">
+                <div class="timeline-img-box">
+                  <img src="images/proposal.png" alt="The Proposal at Sunset" />
+                </div>
+                <span class="timeline-date">October 18, 2026</span>
+                <h4>The Sunset Proposal</h4>
+                <p>Under a golden twilight sky overlooking the Mediterranean, Alexander got down on one knee. With tears of joy, Isabella said YES!</p>
+              </div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="timeline-item right" data-reveal>
+              <div class="timeline-dot"><i class="fa-solid fa-champagne-glasses"></i></div>
+              <div class="timeline-content glass-card">
+                <span class="timeline-date">October 16, 2027</span>
+                <h4>The Wedding Day</h4>
+                <p>We exchange vows surrounding by our cherished family and friends at Chateau de Rose to start our forever chapter.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCHEDULE & DETAILS SECTION -->
+    <section id="schedule" class="section schedule-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal>
+          <span class="section-subtitle">WEDDING DAY</span>
+          <h2 class="section-title">Schedule of Events</h2>
+          <div class="title-decorator"><span class="gold-diamond">◆</span></div>
+        </div>
+
+        <div class="schedule-grid">
+          <!-- Schedule Card 1 -->
+          <div class="schedule-card glass-card" data-reveal>
+            <div class="schedule-time-badge">03:00 PM</div>
+            <div class="schedule-icon"><i class="fa-solid fa-church"></i></div>
+            <h3>Holy Matrimony</h3>
+            <span class="schedule-location"><i class="fa-solid fa-location-dot"></i> The Grand Chapel</span>
+            <p>Gather inside the chapel as Alexander and Isabella exchange vows and rings in a candlelit ceremony.</p>
+          </div>
+
+          <!-- Schedule Card 2 -->
+          <div class="schedule-card glass-card" data-reveal>
+            <div class="schedule-time-badge">05:00 PM</div>
+            <div class="schedule-icon"><i class="fa-solid fa-wine-glass-sparkles"></i></div>
+            <h3>Cocktails &amp; Toast</h3>
+            <span class="schedule-location"><i class="fa-solid fa-location-dot"></i> Garden Terrace</span>
+            <p>Enjoy signature cocktails, artisanal hors d'oeuvres, and acoustic jazz amidst blooming white roses.</p>
+          </div>
+
+          <!-- Schedule Card 3 -->
+          <div class="schedule-card glass-card" data-reveal>
+            <div class="schedule-time-badge">07:00 PM</div>
+            <div class="schedule-icon"><i class="fa-solid fa-utensils"></i></div>
+            <h3>Gala Dinner &amp; Dance</h3>
+            <span class="schedule-location"><i class="fa-solid fa-location-dot"></i> Crystal Ballroom</span>
+            <p>A multi-course gourmet dinner followed by toasts, cake cutting, and the couple's magical first dance.</p>
+          </div>
+
+          <!-- Schedule Card 4 -->
+          <div class="schedule-card glass-card" data-reveal>
+            <div class="schedule-time-badge">10:00 PM</div>
+            <div class="schedule-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Afterparty &amp; Fireworks</h3>
+            <span class="schedule-location"><i class="fa-solid fa-location-dot"></i> Courtyard Lawn</span>
+            <p>Dance under starry night skies, live DJ sets, late-night midnight bites, and a spectacular fireworks finale.</p>
+          </div>
+        </div>
+
+        <!-- VENUE & DRESS CODE DETAILS -->
+        <div class="details-grid">
+          <!-- Venue Card -->
+          <div class="detail-box glass-card" data-reveal="left">
+            <div class="detail-header">
+              <i class="fa-solid fa-map-location-dot detail-icon"></i>
+              <div>
+                <h3>Venue Location</h3>
+                <p>Chateau de Rose, Provence</p>
+              </div>
+            </div>
+            <div class="venue-img-wrapper">
+              <img src="images/venue.png" alt="Chateau de Rose Wedding Venue" />
+            </div>
+            <p class="venue-address"><i class="fa-solid fa-location-pin"></i> 14 Rue de Fleurs, 84000 Avignon, France</p>
+            <div class="venue-actions">
+              <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Google Maps</a>
+            </div>
+          </div>
+
+          <!-- Dress Code Card -->
+          <div class="detail-box glass-card" data-reveal="right">
+            <div class="detail-header">
+              <i class="fa-solid fa-user-tie detail-icon"></i>
+              <div>
+                <h3>Dress Code</h3>
+                <p>Black Tie Optional / Formal Elegance</p>
+              </div>
+            </div>
+            <p class="dresscode-desc">We invite our beloved guests to dress in glamorous formal attire. Gentle pastel, champagne, and deep jewel tones are welcomed!</p>
+            
+            <h4 class="swatch-title">Suggested Color Palette:</h4>
+            <div class="color-palette">
+              <div class="swatch" style="background-color: #f7e7ce;" title="Champagne Gold">
+                <span>Champagne</span>
+              </div>
+              <div class="swatch" style="background-color: #c5d3c1;" title="Sage Green">
+                <span>Sage</span>
+              </div>
+              <div class="swatch" style="background-color: #e8c5c8;" title="Rose Pearl">
+                <span>Rose Pearl</span>
+              </div>
+              <div class="swatch" style="background-color: #1a3c34; color: #fff;" title="Emerald">
+                <span>Emerald</span>
+              </div>
+              <div class="swatch" style="background-color: #181d28; color: #fff;" title="Midnight Tux">
+                <span>Midnight</span>
+              </div>
+            </div>
+            
+            <div class="accommodation-note">
+              <i class="fa-solid fa-hotel"></i>
+              <span><strong>Accommodations:</strong> Special group rate reserved at <em>Hôtel de la Ville Provence</em>. Quote code "ALEXISA2027" when booking.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY SECTION -->
+    <section id="gallery" class="section gallery-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal>
+          <span class="section-subtitle">MEMORIES</span>
+          <h2 class="section-title">Captured Moments</h2>
+          <div class="title-decorator"><span class="gold-diamond">◆</span></div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="gallery-filters" data-reveal>
+          <button class="filter-btn active" data-filter="all">All Photos</button>
+          <button class="filter-btn" data-filter="portrait">Portrait</button>
+          <button class="filter-btn" data-filter="proposal">Proposal</button>
+          <button class="filter-btn" data-filter="venue">Venue &amp; Vibe</button>
+        </div>
+
+        <!-- Gallery Masonry Grid -->
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="gallery-item" data-category="portrait" data-reveal>
+            <div class="gallery-card">
+              <img src="images/couple_portrait.png" alt="Alexander and Isabella Portrait" />
+              <div class="gallery-overlay">
+                <span class="gallery-tag">Portrait</span>
+                <h4>Alexander &amp; Isabella</h4>
+                <button class="view-btn"><i class="fa-solid fa-expand"></i> View Image</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="proposal" data-reveal>
+            <div class="gallery-card">
+              <img src="images/proposal.png" alt="Coastal Sunset Proposal" />
+              <div class="gallery-overlay">
+                <span class="gallery-tag">Proposal</span>
+                <h4>The Magical Proposal</h4>
+                <button class="view-btn"><i class="fa-solid fa-expand"></i> View Image</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="venue" data-reveal>
+            <div class="gallery-card">
+              <img src="images/venue.png" alt="Chateau de Rose Venue" />
+              <div class="gallery-overlay">
+                <span class="gallery-tag">Venue</span>
+                <h4>Chateau de Rose Gala</h4>
+                <button class="view-btn"><i class="fa-solid fa-expand"></i> View Image</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="portrait" data-reveal>
+            <div class="gallery-card">
+              <img src="images/dance.png" alt="First Dance Romance" />
+              <div class="gallery-overlay">
+                <span class="gallery-tag">Portrait</span>
+                <h4>First Dance under Fairy Lights</h4>
+                <button class="view-btn"><i class="fa-solid fa-expand"></i> View Image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="lightbox-modal">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous Image"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="lightbox-content">
+        <img src="" id="lightbox-img" alt="Enlarged gallery preview" />
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+      </div>
+      <button class="lightbox-nav next" id="lightbox-next" aria-label="Next Image"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- RSVP SECTION -->
+    <section id="rsvp" class="section rsvp-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal>
+          <span class="section-subtitle">YOUR PRESENCE</span>
+          <h2 class="section-title">Kindly Respond (RSVP)</h2>
+          <p class="section-desc">Please confirm your attendance by September 1, 2027</p>
+          <div class="title-decorator"><span class="gold-diamond">◆</span></div>
+        </div>
+
+        <div class="rsvp-card-wrapper glass-card" data-reveal>
+          <form id="rsvp-form" class="rsvp-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guest-name"><i class="fa-solid fa-user"></i> Full Name *</label>
+                <input type="text" id="guest-name" required placeholder="e.g. Lord Edward Sterling" />
+              </div>
+              <div class="form-group">
+                <label for="guest-email"><i class="fa-solid fa-envelope"></i> Email Address *</label>
+                <input type="email" id="guest-email" required placeholder="your.email@domain.com" />
+              </div>
+            </div>
+
+            <!-- Attendance Choice -->
+            <div class="form-group">
+              <label><i class="fa-solid fa-circle-check"></i> Will you be attending?</label>
+              <div class="radio-tile-group">
+                <label class="radio-tile">
+                  <input type="radio" name="attendance" value="attending" checked />
+                  <div class="tile-content">
+                    <i class="fa-solid fa-circle-check tile-icon"></i>
+                    <span>Joyfully Accepts</span>
+                  </div>
+                </label>
+
+                <label class="radio-tile">
+                  <input type="radio" name="attendance" value="declining" />
+                  <div class="tile-content">
+                    <i class="fa-solid fa-circle-xmark tile-icon"></i>
+                    <span>Regretfully Declines</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row" id="attending-details">
+              <div class="form-group">
+                <label for="guest-count"><i class="fa-solid fa-users"></i> Number of Guests</label>
+                <select id="guest-count">
+                  <option value="1">1 Person (Just Me)</option>
+                  <option value="2">2 Persons (+1 Plus One)</option>
+                  <option value="3">3 Persons (Family)</option>
+                  <option value="4">4 Persons (Family)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="dietary"><i class="fa-solid fa-utensils"></i> Dietary Preferences</label>
+                <input type="text" id="dietary" placeholder="e.g. Vegetarian, Gluten Free, None" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="song-request"><i class="fa-solid fa-compact-disc"></i> Song Request for the Dance Floor</label>
+              <input type="text" id="song-request" placeholder="Name of your favorite track to dance to..." />
+            </div>
+
+            <div class="form-group">
+              <label for="guest-message"><i class="fa-solid fa-comment-heart"></i> Personal Message to the Couple</label>
+              <textarea id="guest-message" rows="3" placeholder="Share your warm wishes or notes..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submit-rsvp-btn">
+              <span>Submit RSVP Response</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+
+          <!-- RSVP Confirmation Modal / Alert -->
+          <div id="rsvp-status-modal" class="rsvp-status-modal hidden-modal">
+            <div class="modal-content glass-card">
+              <div class="modal-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <h3 id="modal-title">RSVP Submitted!</h3>
+              <p id="modal-msg">Thank you! Your response has been recorded. We can't wait to celebrate with you!</p>
+              <button class="btn btn-primary" id="close-rsvp-modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL GUESTBOOK & BLESSING WALL SECTION -->
+    <section id="guestbook" class="section guestbook-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal>
+          <span class="section-subtitle">WISHES</span>
+          <h2 class="section-title">Digital Blessing Wall</h2>
+          <p class="section-desc">Leave a heartfelt note for Alexander &amp; Isabella</p>
+          <div class="title-decorator"><span class="gold-diamond">◆</span></div>
+        </div>
+
+        <!-- Wish Input Form -->
+        <div class="wish-form-wrapper glass-card" data-reveal>
+          <form id="wish-form" class="wish-form">
+            <div class="form-row">
+              <input type="text" id="wish-author" required placeholder="Your Name (e.g. Aunt Sophia)" class="form-input" />
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-heart"></i> Post Blessing</button>
+            </div>
+            <textarea id="wish-text" required rows="2" placeholder="Write your warm wishes for the newlyweds here..." class="form-input"></textarea>
+          </form>
+        </div>
+
+        <!-- Wishes Grid Wall -->
+        <div class="wishes-grid" id="wishes-grid">
+          <!-- Default Wish 1 -->
+          <div class="wish-card glass-card" data-reveal>
+            <div class="wish-header">
+              <span class="wish-author">Clara &amp; Marcus</span>
+              <span class="wish-time">Today</span>
+            </div>
+            <p class="wish-body">"Wishing you both a lifetime of laughter, grand adventures, and unconditional love! So thrilled for your big day!"</p>
+            <div class="wish-footer">
+              <button class="like-btn" onclick="this.classList.toggle('liked')"><i class="fa-solid fa-heart"></i> <span class="like-count">12</span></button>
+            </div>
+          </div>
+
+          <!-- Default Wish 2 -->
+          <div class="wish-card glass-card" data-reveal>
+            <div class="wish-header">
+              <span class="wish-author">Uncle David</span>
+              <span class="wish-time">Yesterday</span>
+            </div>
+            <p class="wish-body">"May your love grow deeper with every passing year. Toasting to Alexander &amp; Isabella from across the miles!"</p>
+            <div class="wish-footer">
+              <button class="like-btn" onclick="this.classList.toggle('liked')"><i class="fa-solid fa-heart"></i> <span class="like-count">19</span></button>
+            </div>
+          </div>
+
+          <!-- Default Wish 3 -->
+          <div class="wish-card glass-card" data-reveal>
+            <div class="wish-header">
+              <span class="wish-author">Elena Rostova</span>
+              <span class="wish-time">2 days ago</span>
+            </div>
+            <p class="wish-body">"To the most beautiful couple! May your journey together be as enchanting as your wedding venue!"</p>
+            <div class="wish-footer">
+              <button class="like-btn" onclick="this.classList.toggle('liked')"><i class="fa-solid fa-heart"></i> <span class="like-count">8</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIFT REGISTRY SECTION -->
+    <section id="registry" class="section registry-section">
+      <div class="section-container">
+        <div class="section-header" data-reveal>
+          <span class="section-subtitle">BLESSING BOX</span>
+          <h2 class="section-title">Gift &amp; Honeymoon Registry</h2>
+          <p class="section-desc">Your presence at our wedding is the greatest gift of all. However, if you wish to honor us with a gift, we have set up a honeymoon fund.</p>
+          <div class="title-decorator"><span class="gold-diamond">◆</span></div>
+        </div>
+
+        <div class="registry-grid">
+          <!-- Card 1: Honeymoon Fund -->
+          <div class="registry-card glass-card" data-reveal="left">
+            <div class="registry-icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <h3>Honeymoon Fund</h3>
+            <p>Help us create unforgettable memories on our dream honeymoon journey to Kyoto &amp; Amalfi Coast.</p>
+            <div class="account-box">
+              <span class="account-label">Bank Account / IBAN:</span>
+              <div class="account-row">
+                <code id="iban-code">FR76 3000 4018 2500 0012 3456 789</code>
+                <button class="copy-btn" data-copy="FR76 3000 4018 2500 0012 3456 789"><i class="fa-regular fa-copy"></i> Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Digital Wishing Box -->
+          <div class="registry-card glass-card" data-reveal="right">
+            <div class="registry-icon"><i class="fa-solid fa-gift"></i></div>
+            <h3>Digital Angpao / Envelope</h3>
+            <p>For quick digital transfer via QR Code or electronic payment handles.</p>
+            <div class="account-box">
+              <span class="account-label">Zelle / Venmo / PayPal:</span>
+              <div class="account-row">
+                <code id="handle-code">@AlexAndIsabella2027</code>
+                <button class="copy-btn" data-copy="@AlexAndIsabella2027"><i class="fa-regular fa-copy"></i> Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-monogram">A &amp; I</div>
+        <p class="footer-quote">"Two lives, two hearts, joined together in friendship, united forever in love."</p>
+        <p class="footer-copyright">&copy; 2027 Alexander &amp; Isabella Wedding Celebration. Created with Love.</p>
+        <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast" class="toast hidden-toast"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
